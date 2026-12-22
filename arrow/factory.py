@@ -83,9 +83,6 @@ class ArrowFactory:
     ) -> Arrow: ...  # pragma: no cover
 
     def get(self, *args: Any, **kwargs: Any) -> Arrow:
-        tzinfo = kwargs.get('tzinfo')
-        if tzinfo is None:
-            kwargs.pop('tzinfo', None)
         """Returns an :class:`Arrow <arrow.arrow.Arrow>` object based on flexible inputs.
 
         :param locale: (optional) a ``str`` specifying a locale for the parser. Defaults to 'en-us'.
@@ -192,6 +189,9 @@ class ArrowFactory:
         arg_count = len(args)
         locale = kwargs.pop("locale", DEFAULT_LOCALE)
         tz = kwargs.get("tzinfo", None)
+        if tz is None:
+            # an explicit tzinfo=None is the same as omitting it
+            kwargs.pop("tzinfo", None)
         normalize_whitespace = kwargs.pop("normalize_whitespace", False)
 
         # if kwargs given, send to constructor unless only tzinfo provided
