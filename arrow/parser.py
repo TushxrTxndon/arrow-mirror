@@ -1,6 +1,7 @@
 """Provides the :class:`Arrow <arrow.parser.DateTimeParser>` class, a better way to parse datetime strings."""
 
 import re
+import sys
 from datetime import datetime, timedelta, timezone
 from datetime import tzinfo as dt_tzinfo
 from functools import lru_cache
@@ -23,10 +24,9 @@ from typing import (
     overload,
 )
 
-try:
+if sys.version_info >= (3, 9):
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-except ImportError:
-    # type: ignore[import-not-found, no-redef]
+else:
     from backports.zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from arrow import locales
@@ -137,8 +137,7 @@ class _Parts(TypedDict, total=False):
     tzinfo: dt_tzinfo
     am_pm: Literal["am", "pm"]
     day_of_week: int
-    weekdate: Tuple[_WEEKDATE_ELEMENT,
-                    _WEEKDATE_ELEMENT, Optional[_WEEKDATE_ELEMENT]]
+    weekdate: Tuple[_WEEKDATE_ELEMENT, _WEEKDATE_ELEMENT, Optional[_WEEKDATE_ELEMENT]]
 
 
 class DateTimeParser:
@@ -158,16 +157,13 @@ class DateTimeParser:
     _ESCAPE_RE: ClassVar[Pattern[str]] = re.compile(r"\[[^\[\]]*\]")
 
     _ONE_OR_TWO_DIGIT_RE: ClassVar[Pattern[str]] = re.compile(r"\d{1,2}")
-    _ONE_OR_TWO_OR_THREE_DIGIT_RE: ClassVar[Pattern[str]] = re.compile(
-        r"\d{1,3}")
+    _ONE_OR_TWO_OR_THREE_DIGIT_RE: ClassVar[Pattern[str]] = re.compile(r"\d{1,3}")
     _ONE_OR_MORE_DIGIT_RE: ClassVar[Pattern[str]] = re.compile(r"\d+")
     _TWO_DIGIT_RE: ClassVar[Pattern[str]] = re.compile(r"\d{2}")
     _THREE_DIGIT_RE: ClassVar[Pattern[str]] = re.compile(r"\d{3}")
     _FOUR_DIGIT_RE: ClassVar[Pattern[str]] = re.compile(r"\d{4}")
-    _TZ_Z_RE: ClassVar[Pattern[str]] = re.compile(
-        r"([\+\-])(\d{2})(?:(\d{2}))?|Z")
-    _TZ_ZZ_RE: ClassVar[Pattern[str]] = re.compile(
-        r"([\+\-])(\d{2})(?:\:(\d{2}))?|Z")
+    _TZ_Z_RE: ClassVar[Pattern[str]] = re.compile(r"([\+\-])(\d{2})(?:(\d{2}))?|Z")
+    _TZ_ZZ_RE: ClassVar[Pattern[str]] = re.compile(r"([\+\-])(\d{2})(?:\:(\d{2}))?|Z")
     _TZ_NAME_RE: ClassVar[Pattern[str]] = re.compile(r"\w[\w+\-/]+")
     # NOTE: timestamps cannot be parsed from natural language strings (by removing the ^...$) because it will
     # break cases like "15 Jul 2000" and a format list (see issue #447)
@@ -322,8 +318,7 @@ class DateTimeParser:
                 r"[\+\-Z]", time_string, maxsplit=1, flags=re.IGNORECASE
             )
 
-            time_components: Optional[Match[str]
-                                      ] = self._TIME_RE.match(time_parts[0])
+            time_components: Optional[Match[str]] = self._TIME_RE.match(time_parts[0])
 
             if time_components is None:
                 raise ParserError(
@@ -358,8 +353,7 @@ class DateTimeParser:
                     time_sep=time_sep, subseconds_sep=subseconds_sep
                 )
             elif has_seconds:
-                time_string = "HH{time_sep}mm{time_sep}ss".format(
-                    time_sep=time_sep)
+                time_string = "HH{time_sep}mm{time_sep}ss".format(time_sep=time_sep)
             elif has_minutes:
                 time_string = f"HH{time_sep}mm"
             else:
@@ -433,11 +427,13 @@ class DateTimeParser:
                 if token == "Do":
                     value = match.group("value")
                 elif token == "W":
-                    value = (match.group("year"), match.group(
-                        "week"), match.group("day"))
+                    value = (
+                        match.group("year"),
+                        match.group("week"),
+                        match.group("day"),
+                    )
                 else:
                     value = match.group(token)
-
             except IndexError:
                 raise ParserMatchError(
                     f"Unable to find a match group for the specified token {token!r}."
@@ -498,7 +494,7 @@ class DateTimeParser:
             fmt_pattern = (
                 fmt_pattern[: m.start() + offset]
                 + input_pattern
-                + fmt_pattern[m.end() + offset:]
+                + fmt_pattern[m.end() + offset :]
             )
             offset += len(input_pattern) - (m.end() - m.start())
 
@@ -633,9 +629,10 @@ class DateTimeParser:
             parts["year"] = 1900 + value if value > 68 else 2000 + value
 
         elif token in ["MMMM", "MMM"]:
-            # FIXME: month_number() is nullable
-            parts["month"] = self.locale.month_number(
-                value.lower())  # type: ignore[typeddict-item]
+            month_number = self.locale.month_number(value.lower())
+            if month_number is None:
+                raise ParserMatchError(f"Unknown month name {value!r}.")
+            parts["month"] = month_number
 
         elif token in ["MM", "M"]:
             parts["month"] = int(value)
@@ -793,8 +790,7 @@ class DateTimeParser:
             # dddd YYYY => first day of week in specified year
             # dddd MM YYYY => first day of week in specified year and month
             # dddd MM => first day after epoch in specified month
-            next_weekday_dt = next_weekday(
-                datetime(year, month, day), day_of_week)
+            next_weekday_dt = next_weekday(datetime(year, month, day), day_of_week)
             parts["year"] = next_weekday_dt.year
             parts["month"] = next_weekday_dt.month
             parts["day"] = next_weekday_dt.day
@@ -810,11 +806,9 @@ class DateTimeParser:
         # Support for midnight at the end of day
         if hour == 24:
             if parts.get("minute", 0) != 0:
-                raise ParserError(
-                    "Midnight at the end of day must not contain minutes")
+                raise ParserError("Midnight at the end of day must not contain minutes")
             if parts.get("second", 0) != 0:
-                raise ParserError(
-                    "Midnight at the end of day must not contain seconds")
+                raise ParserError("Midnight at the end of day must not contain seconds")
             if parts.get("microsecond", 0) != 0:
                 raise ParserError(
                     "Midnight at the end of day must not contain microseconds"
@@ -953,7 +947,6 @@ class TzinfoParser:
                     tzinfo = None
 
         if tzinfo is None:
-            raise ParserError(
-                f"Could not parse timezone expression {tzinfo_string!r}.")
+            raise ParserError(f"Could not parse timezone expression {tzinfo_string!r}.")
 
         return tzinfo
