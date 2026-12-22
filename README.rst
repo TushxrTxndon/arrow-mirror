@@ -1,3 +1,7 @@
+.. note::
+   This is an unofficial copy of the arrow library, used to test tooling. It is not maintained by the arrow team.
+   Commit messages were edited to remove links and @names; authors, dates and code are unchanged.
+
 Arrow: Better dates & times for Python
 ======================================
 
