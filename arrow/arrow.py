@@ -702,6 +702,8 @@ class Arrow:
         """
 
         tzinfo = cls._get_tzinfo(start.tzinfo if tz is None else tz)
+        start = cls._get_datetime(start)
+        end = cls._get_datetime(end)
         start = cls.fromdatetime(start, tzinfo).span(frame, exact=exact)[0]
         end = cls.fromdatetime(end, tzinfo)
         _range = cls.range(frame, start, end, tz, limit)
