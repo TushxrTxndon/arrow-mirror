@@ -582,8 +582,12 @@ class Arrow:
                 floor = floor.shift(days=-(self.isoweekday() - week_start) - delta)
             elif frame_absolute == "quarter":
                 floor = floor.shift(months=-((self.month - 1) % 3))
-            else:
-                floor = floor.shift(**{frame_relative: -(getattr(self, frame_absolute) % count * relative_steps)})
+            elif count > 1:
+                position = getattr(self, frame_absolute)
+                # years, months and days count from 1, not 0
+                if frame_absolute in ("year", "month", "day"):
+                    position -= 1
+                floor = floor.shift(**{frame_relative: -(position % count)})
 
         ceil = floor.shift(
             check_imaginary=True, **{frame_relative: count * relative_steps}
