@@ -141,7 +141,7 @@ class Locale:
 
         humanized = self._format_timeframe(timeframe, trunc(delta))
         if not only_distance:
-            humanized = self._format_relative(humanized, timeframe, delta)
+            humanized = self._format_relative(humanized, timeframe, trunc(delta))
 
         return humanized
 
