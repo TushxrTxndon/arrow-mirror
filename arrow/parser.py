@@ -426,7 +426,11 @@ class DateTimeParser:
                 if token == "Do":
                     value = match.group("value")
                 elif token == "W":
-                    value = (match.group("year"), match.group("week"), match.group("day"))
+                    value = (
+                        match.group("year"),
+                        match.group("week"),
+                        match.group("day"),
+                    )
                 else:
                     value = match.group(token)
             except IndexError:
