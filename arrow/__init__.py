@@ -5,6 +5,7 @@ from .factory import ArrowFactory
 from .formatter import (
     FORMAT_ATOM,
     FORMAT_COOKIE,
+    FORMAT_ES,
     FORMAT_RFC822,
     FORMAT_RFC850,
     FORMAT_RFC1036,
@@ -14,7 +15,6 @@ from .formatter import (
     FORMAT_RFC3339_STRICT,
     FORMAT_RSS,
     FORMAT_W3C,
-    FORMAT_ES,
 )
 from .parser import ParserError
 
