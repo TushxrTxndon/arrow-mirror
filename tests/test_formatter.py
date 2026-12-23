@@ -11,6 +11,7 @@ from dateutil import tz as dateutil_tz
 from arrow import (
     FORMAT_ATOM,
     FORMAT_COOKIE,
+    FORMAT_ES,
     FORMAT_RFC822,
     FORMAT_RFC850,
     FORMAT_RFC1036,
@@ -275,4 +276,10 @@ class TestFormatterBuiltinFormats:
         assert (
             self.formatter.format(self.datetime, FORMAT_W3C)
             == "1975-12-25 14:15:16-05:00"
+        )
+
+    def test_elasticsearch(self):
+        assert (
+            self.formatter.format(self.datetime, FORMAT_ES)
+            == "1975-12-25 14:15:16.000-0500"
         )
