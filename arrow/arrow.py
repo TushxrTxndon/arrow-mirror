@@ -1107,7 +1107,7 @@ class Arrow:
 
         Usage::
 
-            >>> utc.timeDef('US/Pacific')
+            >>> utc.time_diff('US/Pacific')
             8
 
         """
@@ -1117,15 +1117,10 @@ class Arrow:
 
         dt = self._datetime.astimezone(tz)
 
-        if dt.date == self._datetime.date:
-            return self._datetime.hour - dt.hour
-        elif dt.date > self._datetime.date:
-            return self._datetime.hour - dt.hour + 24
-        else:
-            return self._datetime.hour - dt.hour - 24
+        # the two wall clocks may fall on different calendar days
+        days = (self._datetime.date() - dt.date()).days
 
-
-        return self.datetime.hour - dt.hour
+        return days * 24 + self._datetime.hour - dt.hour
 
     # string output and formatting
 
