@@ -894,8 +894,8 @@ class TestArrowShift:
         monrovia = arrow.Arrow(1972, 1, 6, 23, tzinfo="Africa/Monrovia")
         assert monrovia.shift(hours=+1, minutes=+30) == arrow.Arrow(
             1972, 1, 7, 1, 14, 30, tzinfo="Africa/Monrovia"
-            )
-    
+        )
+
     def test_shift_dst_spring_forward_is_consistent(self):
         # America/Los_Angeles: clocks jump from 02 : 00 to 03 : 00 on 2023-03-12
         x = arrow.Arrow(2023, 3, 12, tzinfo="America/Los_Angeles")
@@ -903,6 +903,8 @@ class TestArrowShift:
         assert x.shift(hours=2) != x.shift(hours=3)
         # Shifting by 1 hour three times must equal to shifting by 3 hours once
         assert x.shift(hours=1).shift(hours=1).shift(hours=1) == x.shift(hours=3)
+
+
 class TestArrowRange:
     def test_year(self):
         result = list(
