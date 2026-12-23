@@ -1083,10 +1083,7 @@ class Arrow:
 
         """
 
-        if not isinstance(tz, dt_tzinfo):
-            tz = parser.TzinfoParser.parse(tz)
-
-        dt = self._datetime.astimezone(tz)
+        dt = self._astimezone(tz)
 
         return self.__class__(
             dt.year,
@@ -1098,6 +1095,35 @@ class Arrow:
             dt.microsecond,
             dt.tzinfo,
             fold=getattr(dt, "fold", 0),
+        )
+
+    def _astimezone(self, tz: TZ_EXPR) -> dt_datetime:
+        """Returns the underlying datetime converted to a timezone expression."""
+
+        if not isinstance(tz, dt_tzinfo):
+            tz = parser.TzinfoParser.parse(tz)
+
+        return self._datetime.astimezone(tz)
+
+    def time_diff(self, tz: TZ_EXPR) -> int:
+        """Returns the number of whole hours this object's timezone is ahead of the
+        target timezone. The result is negative if it is behind.
+
+        :param tz: A :ref:`timezone expression <tz-expr>`.
+
+        Usage::
+
+            >>> utc.time_diff('US/Pacific')
+            8
+
+        """
+
+        return int(
+            (
+                self._datetime.replace(tzinfo=None)
+                - self._astimezone(tz).replace(tzinfo=None)
+            ).total_seconds()
+            / 3600
         )
 
     # string output and formatting
