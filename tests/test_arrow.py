@@ -858,7 +858,6 @@ class TestArrowShift:
             2011, 3, 13, 0, 30, tzinfo="America/New_York"
         )
 
-
         # London: 02:00 BST (+01:00) minus 1 actual hour = 00:00 GMT (+00:00)
         london = arrow.Arrow(2019, 3, 31, 2, tzinfo="Europe/London")
         assert london.shift(hours=-1) == arrow.Arrow(
@@ -895,13 +894,13 @@ class TestArrowShift:
         # DST in US/Central: March 9, 2025 at 2am clocks spring forward to 3am
         start = arrow.Arrow(2025, 3, 8, 18, 30, tzinfo="US/Central")
         shifted = start.shift(hours=10)
-        
+
         # 18:30 + 10 hours = 04:30 next day (wall clock), but due to DST spring forward
         # 10 actual hours later should be 05:30
         assert shifted.datetime.hour == 5
         assert shifted.datetime.minute == 30
         assert shifted.datetime.day == 9
-        
+
         # Verify actual elapsed time is 10 hours (36000 seconds)
         elapsed_seconds = shifted.timestamp() - start.timestamp()
         assert elapsed_seconds == 36000  # 10 hours * 3600 seconds
