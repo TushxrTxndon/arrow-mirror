@@ -496,7 +496,7 @@ class DateTimeParser:
             # so repeated tokens do not redefine them either.
             token_pattern = re.sub(
                 r"\(\?P<([A-Za-z_]\w*)>",
-                lambda m: f"(?P<{group_name}_{m.group(1)}>",
+                rf"(?P<{group_name}_\g<1>>",
                 input_re.pattern,
             )
             input_pattern = f"(?P<{group_name}>{token_pattern})"
