@@ -1083,10 +1083,7 @@ class Arrow:
 
         """
 
-        if not isinstance(tz, dt_tzinfo):
-            tz = parser.TzinfoParser.parse(tz)
-
-        dt = self._datetime.astimezone(tz)
+        dt = self._astimezone(tz)
 
         return self.__class__(
             dt.year,
@@ -1100,10 +1097,19 @@ class Arrow:
             fold=getattr(dt, "fold", 0),
         )
 
-    def time_diff(self, tz: TZ_EXPR) -> int:
-        """Returns a integer represent the time difference between two timezone. Early is positive, otherwise, negative
+    def _astimezone(self, tz: TZ_EXPR) -> dt_datetime:
+        """Returns the underlying datetime converted to a timezone expression."""
 
-        :param tz: A :ref:int.
+        if not isinstance(tz, dt_tzinfo):
+            tz = parser.TzinfoParser.parse(tz)
+
+        return self._datetime.astimezone(tz)
+
+    def time_diff(self, tz: TZ_EXPR) -> int:
+        """Returns the number of whole hours this object's timezone is ahead of the
+        target timezone. The result is negative if it is behind.
+
+        :param tz: A :ref:`timezone expression <tz-expr>`.
 
         Usage::
 
@@ -1112,15 +1118,13 @@ class Arrow:
 
         """
 
-        if not isinstance(tz, dt_tzinfo):
-            tz = parser.TzinfoParser.parse(tz)
-
-        dt = self._datetime.astimezone(tz)
-
-        # the two wall clocks may fall on different calendar days
-        days = (self._datetime.date() - dt.date()).days
-
-        return days * 24 + self._datetime.hour - dt.hour
+        return int(
+            (
+                self._datetime.replace(tzinfo=None)
+                - self._astimezone(tz).replace(tzinfo=None)
+            ).total_seconds()
+            / 3600
+        )
 
     # string output and formatting
 
