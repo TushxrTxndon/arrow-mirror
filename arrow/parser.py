@@ -924,9 +924,7 @@ class TzinfoParser:
                 seconds_part: Union[str, int, None]
                 sign, hours, minutes, seconds_part = iso_match.groups()
                 seconds = (
-                    int(hours) * 3600
-                    + int(minutes or 0) * 60
-                    + int(seconds_part or 0)
+                    int(hours) * 3600 + int(minutes or 0) * 60 + int(seconds_part or 0)
                 )
 
                 if sign == "-":
