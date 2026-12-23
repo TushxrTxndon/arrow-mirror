@@ -1611,9 +1611,9 @@ class TestFuzzInput:
 class TestRepeatedFormatTokens:
     def test_repeated_token(self):
         assert self.parser.parse("2024 2024", "YYYY YYYY") == datetime(2024, 1, 1)
-        assert self.parser.parse(
-            "2024-02-29 2024", "YYYY-MM-DD YYYY"
-        ) == datetime(2024, 2, 29)
+        assert self.parser.parse("2024-02-29 2024", "YYYY-MM-DD YYYY") == datetime(
+            2024, 2, 29
+        )
 
     def test_repeated_ordinal_token(self):
         assert self.parser.parse(
