@@ -330,7 +330,7 @@ class EnglishLocale(Locale):
         form = self.timeframes[timeframe]
         if isinstance(form, Mapping):
             form = form["singular"] if abs(delta) == 1 else form["plural"]
-        return form.format(trunc(abs(delta)))
+        return cast(str, form).format(trunc(abs(delta)))
 
     month_names = [
         "",
