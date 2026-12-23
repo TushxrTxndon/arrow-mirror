@@ -6585,28 +6585,28 @@ class ArmenianLocale(Locale):
         "կիր.",
     ]
 
+
 class KannadaLocale(Locale):
-    names = ["ka-in","kn","kn-in"]
+    names = ["ka-in", "kn", "kn-in"]
 
     past = "{0} ಮೊದಲು"
     future = "{0} ನಂತರ"
 
     timeframes = {
-    "now": "ಈಗ",
-    "second": "ಒಂದು ಕ್ಷಣ",
-    "seconds": "{0} ಕ್ಷಣಗಳು",
-    "minute": "ಒಂದು ನಿಮಿಷ",
-    "minutes": "{0} ನಿಮಿಷಗಳು",
-    "hour": "ಒಂದು ಗಂಟೆ",
-    "hours": "{0} ಗಂಟೆಗಳು",
-    "day": "ಒಂದು ದಿನ",
-    "days": "{0} ದಿನಗಳು",
-    "month": "ಒಂದು ತಿಂಗಳು",
-    "months": "{0} ತಿಂಗಳುಗಳು",
-    "year": "ಒಂದು ವರ್ಷ",
-    "years": "{0} ವರ್ಷಗಳು",
+        "now": "ಈಗ",
+        "second": "ಒಂದು ಕ್ಷಣ",
+        "seconds": "{0} ಕ್ಷಣಗಳು",
+        "minute": "ಒಂದು ನಿಮಿಷ",
+        "minutes": "{0} ನಿಮಿಷಗಳು",
+        "hour": "ಒಂದು ಗಂಟೆ",
+        "hours": "{0} ಗಂಟೆಗಳು",
+        "day": "ಒಂದು ದಿನ",
+        "days": "{0} ದಿನಗಳು",
+        "month": "ಒಂದು ತಿಂಗಳು",
+        "months": "{0} ತಿಂಗಳುಗಳು",
+        "year": "ಒಂದು ವರ್ಷ",
+        "years": "{0} ವರ್ಷಗಳು",
     }
-
 
     meridians = {
         "am": "ಬೆಳಿಗ್ಗೆ",
@@ -6646,7 +6646,16 @@ class KannadaLocale(Locale):
         "ಡಿಸಂ",
     ]
 
-    day_names = ["", "ಸೋಮವಾರ", "ಮಂಗಳವಾರ", "ಬುಧವಾರ", "ಗುರುವಾರ", "ಬೆಳ್ಳಿ", "ಶನಿ", "ಭಾನುವಾರ"]
+    day_names = [
+        "",
+        "ಸೋಮವಾರ",
+        "ಮಂಗಳವಾರ",
+        "ಬುಧವಾರ",
+        "ಗುರುವಾರ",
+        "ಬೆಳ್ಳಿ",
+        "ಶನಿ",
+        "ಭಾನುವಾರ",
+    ]
     day_abbreviations = [
         "",
         "ಸೋಮ",
@@ -6657,6 +6666,7 @@ class KannadaLocale(Locale):
         "ಶನಿ",
         "ಭಾನು",
     ]
+
 
 class UzbekLocale(Locale):
     names = ["uz", "uz-uz"]
@@ -6724,4 +6734,3 @@ class UzbekLocale(Locale):
     ]
 
     day_abbreviations = ["", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan", "Yak"]
-    
