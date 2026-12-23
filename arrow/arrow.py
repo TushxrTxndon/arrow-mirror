@@ -1053,9 +1053,7 @@ class Arrow:
         # and use relativedelta directly.
         absolute_keys = ("hours", "minutes", "seconds", "microseconds")
         absolute_kwargs = {
-            k: relative_kwargs.pop(k)
-            for k in absolute_keys
-            if k in relative_kwargs
+            k: relative_kwargs.pop(k) for k in absolute_keys if k in relative_kwargs
         }
 
         # Step 1: Apply calendar units via relativedelta (wall-clock semantics).
