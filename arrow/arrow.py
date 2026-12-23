@@ -9,7 +9,6 @@ import re
 import sys
 from datetime import date as dt_date
 from datetime import datetime as dt_datetime
-from datetime import datetime, timedelta
 from datetime import time as dt_time
 from datetime import timedelta, timezone
 from datetime import tzinfo as dt_tzinfo
@@ -1050,8 +1049,12 @@ class Arrow:
         CALENDAR_ATTRS = {"years", "months", "weeks", "days", "weekday"}
         DURATION_ATTRS = {"hours", "minutes", "seconds", "microseconds"}
 
-        calendar_kwargs = {k: v for k, v in relative_kwargs.items() if k in CALENDAR_ATTRS}
-        duration_kwargs = {k: v for k, v in relative_kwargs.items() if k in DURATION_ATTRS}
+        calendar_kwargs = {
+            k: v for k, v in relative_kwargs.items() if k in CALENDAR_ATTRS
+        }
+        duration_kwargs = {
+            k: v for k, v in relative_kwargs.items() if k in DURATION_ATTRS
+        }
 
         current = self._datetime + relativedelta(**calendar_kwargs)
 
