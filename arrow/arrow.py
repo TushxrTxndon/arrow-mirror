@@ -143,6 +143,8 @@ class Arrow:
         "year": _SECS_PER_YEAR,
     }
 
+    _default_locale: ClassVar[str] = DEFAULT_LOCALE
+
     _datetime: dt_datetime
 
     def __init__(
@@ -210,21 +212,20 @@ class Arrow:
         )
 
     @classmethod
-    def set_locale_default(name: str) -> "Locale":
-    
-    """Returns an appropriate :class:`Locale <arrow.locales.Locale>`
-    corresponding to an input locale name.
-    Set a default locale for entire arrow library
+    def set_locale_default(cls, name: str) -> locales.Locale:
+        """Sets the default locale used by :class:`Arrow <arrow.arrow.Arrow>` objects when
+        formatting, humanizing and dehumanizing, and returns the corresponding
+        :class:`Locale <arrow.locales.Locale>`.
 
-    """
+        :param name: the name of the locale.
 
-    normalized_locale_name = name.lower().replace("_", "-")
-    locale_cls = _locale_map.get(normalized_locale_name)
-    if locale_cls is None:
-        raise ValueError(f"Unsupported locale {normalized_locale_name!r}.")
-    locale = locales.get_locale(name)
-    humanize(self,name)
- 
+        """
+
+        locale = locales.get_locale(name)
+        Arrow._default_locale = name
+
+        return locale
+
     @classmethod
     def utcnow(cls) -> "Arrow":
         """Constructs an :class:`Arrow <arrow.arrow.Arrow>` object, representing "now" in UTC
@@ -1119,7 +1120,7 @@ class Arrow:
     # string output and formatting
 
     def format(
-        self, fmt: str = "YYYY-MM-DD HH:mm:ssZZ", locale: str = DEFAULT_LOCALE
+        self, fmt: str = "YYYY-MM-DD HH:mm:ssZZ", locale: Optional[str] = None
     ) -> str:
         """Returns a string representation of the :class:`Arrow <arrow.arrow.Arrow>` object,
         formatted according to the provided format string. For a list of formatting values,
@@ -1144,12 +1145,15 @@ class Arrow:
 
         """
 
+        if locale is None:
+            locale = self._default_locale
+
         return formatter.DateTimeFormatter(locale).format(self._datetime, fmt)
 
     def humanize(
         self,
         other: Union["Arrow", dt_datetime, None] = None,
-        locale: str = DEFAULT_LOCALE,
+        locale: Optional[str] = None,
         only_distance: bool = False,
         granularity: Union[_GRANULARITY, List[_GRANULARITY]] = "auto",
     ) -> str:
@@ -1174,8 +1178,8 @@ class Arrow:
 
         """
 
-        locale_name = locale
-        locale = locales.get_locale(locale)
+        locale_name = self._default_locale if locale is None else locale
+        locale = locales.get_locale(locale_name)
 
         if other is None:
             utc = dt_datetime.now(timezone.utc).replace(tzinfo=timezone.utc)
@@ -1357,7 +1361,7 @@ class Arrow:
                 "Please consider making a contribution to this locale."
             )
 
-    def dehumanize(self, input_string: str, locale: str = "en_us") -> "Arrow":
+    def dehumanize(self, input_string: str, locale: Optional[str] = None) -> "Arrow":
         """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, that represents
         the time difference relative to the attributes of the
         :class:`Arrow <arrow.arrow.Arrow>` object.
@@ -1382,6 +1386,9 @@ class Arrow:
                 <Arrow [2021-05-18T22:27:34.787885+00:00]>
 
         """
+
+        if locale is None:
+            locale = self._default_locale
 
         # Create a locale object based off given local
         locale_obj = locales.get_locale(locale)
