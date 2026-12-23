@@ -1868,8 +1868,8 @@ class Arrow:
             "BMT": "Biel Mean Time",
             "BST": "British Summer Time",
         }
-        if iana_time_zone_map.get(time_zone) == None:
-            raise ValueError(f"not a recognized iana timezone!")
+        if iana_time_zone_map.get(time_zone) is None:
+            raise ValueError("not a recognized iana timezone!")
         return iana_time_zone_map[time_zone]
 
     @classmethod
