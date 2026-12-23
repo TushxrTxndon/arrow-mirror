@@ -9,7 +9,6 @@ import pytest
 from dateutil import tz as dateutil_tz
 
 from arrow import (
-    Arrow,
     FORMAT_ATOM,
     FORMAT_COOKIE,
     FORMAT_RFC822,
@@ -21,6 +20,7 @@ from arrow import (
     FORMAT_RFC3339_STRICT,
     FORMAT_RSS,
     FORMAT_W3C,
+    Arrow,
 )
 
 from .utils import make_full_tz_list
